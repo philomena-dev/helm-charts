@@ -229,6 +229,10 @@
     "strategy": {
       "type": "object"
     },
+    "revisionHistoryLimit": {
+      "type": "integer",
+      "minimum": 0
+    },
     "resources": {
       "$ref": "#/definitions/resources"
     },

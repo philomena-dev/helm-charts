@@ -39,8 +39,8 @@ external alternative:
 | Service | Subchart | Needs | External alternative | Injected as |
 | :------ | :------- | :---- | :------------------- | :---------- |
 | PostgreSQL | [CloudNativePG `cluster`](https://github.com/cloudnative-pg/charts/tree/main/charts/cluster) 0.9.0, aliased `postgresql` | the CNPG operator | `externalDatabase.*` | `DATABASE_URL`, `PG*` |
-| OpenSearch | [`opensearch`](https://github.com/opensearch-project/helm-charts/tree/main/charts/opensearch) 3.10.0 | `vm.max_map_count` on the nodes | `externalOpensearch.url` | `OPENSEARCH_URL` |
-| Valkey | [`valkey`](https://github.com/valkey-io/valkey-helm) 1.0.0 | | `externalValkey.host` | `REDIS_HOST` |
+| OpenSearch | [`opensearch`](https://github.com/opensearch-project/helm-charts/tree/main/charts/opensearch) 3.11.0 | `vm.max_map_count` on the nodes | `externalOpensearch.url` | `OPENSEARCH_URL` |
+| Valkey | [`valkey`](https://github.com/valkey-io/valkey-helm) 1.1.0 | | `externalValkey.host` | `REDIS_HOST` |
 | Secrets sync | [`infisical-secret`](../infisical-secret/), aliased `infisical`, off by default | the Infisical operator | `existingSecret` | `envFrom` |
 
 Everything under `postgresql`, `opensearch`, `valkey` and `infisical` is
@@ -53,7 +53,7 @@ the version of all of them and defaults to the chart's `appVersion`:
 
 ```yaml
 image:
-  tag: "1.3.1"
+  tag: "1.3.4"
 ```
 
 `web.image.tag` and `mediaproc.image.tag` are empty by default, which means
@@ -64,7 +64,7 @@ your own builds, set the three `repository` values:
 ```yaml
 image:
   repository: registry.example.com/booru/philomena
-  tag: "1.3.1-mybooru"
+  tag: "1.3.4-mybooru"
 web:
   image:
     repository: registry.example.com/booru/philomena-web
@@ -524,6 +524,7 @@ in full, and `values.schema.json` rejects misspelled keys.
 | `infisical.*` | [`infisical-secret`](../infisical-secret/) subchart | disabled |
 | `replicaCount` | App replicas | `1` |
 | `strategy` | Rollout strategy of the app Deployment | `{}` |
+| `revisionHistoryLimit` | Old ReplicaSets kept by the app, worker and mediaproc Deployments | `3` |
 | `resources` | App resources | 500m / 1Gi requested, 4 CPU / 4Gi limit |
 | `probes.liveness` / `probes.readiness` | HTTP probes of the app (`path` plus any probe field) | `/robots.txt` |
 | `nodeSelector` / `tolerations` / `affinity` | Scheduling of the app, worker, Jobs, cron and public dump | none |

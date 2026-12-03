@@ -11,6 +11,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "3"
 spec:
   replicas: {{ .Values.mediaproc.replicaCount }}
+  revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
   selector:
     matchLabels:
       {{- include "philomena.selectorLabels" . | nindent 6 }}

@@ -274,7 +274,7 @@ The three Philomena images share one version. Change it in one place:
 
 ```yaml
 image:
-  tag: "1.3.1"
+  tag: "1.3.4"
 ```
 
 ```bash

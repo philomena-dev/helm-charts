@@ -116,6 +116,10 @@ replicaCount: 1
 # Rollout strategy of the app Deployment (Kubernetes default when empty)
 strategy: {}
 
+# Old ReplicaSets kept for rollback by the app, worker and mediaproc
+# Deployments (Kubernetes default: 10)
+revisionHistoryLimit: 3
+
 resources:
   requests:
     cpu: 500m
